@@ -8,6 +8,12 @@ export const RegistrationStudent = ( { addStudent } ) => {
     const [userPassword, setUserPassword] = useState("")
 
     const handleSubmit = () => {
+      if (!userName.trim() || !userId.trim() || !userEmail.trim() || !userPassword.trim()) return alert("יש למלא את כל השדות");
+      if (!/^[a-zA-Z\u0590-\u05FF\s]+$/.test(userName.trim())) return alert("השם חייב להכיל רק אותיות בעברית או באנגלית");
+      if (userId.trim().length !== 9 || isNaN(userId.trim())) return alert("מספר זהות חייב להכיל 9 ספרות");
+      if (!userEmail.includes('@') || !userEmail.includes('.')) return alert("כתובת מייל אינה תקינה");
+      if (userPassword.length < 6) return alert("הסיסמה חייבת להכיל לפחות 6 תווים");
+
       const newStudent = {
         id: userId,
         name: userName,

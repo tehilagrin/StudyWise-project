@@ -10,6 +10,11 @@ export const RegistrationTeach = ({ AddTeacher }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+     if (!formData.name.trim() || !formData.id.trim() || !formData.password.trim()) return alert("יש למלא את כל השדות");
+      if (!/^[a-zA-Z\u0590-\u05FF\s]+$/.test(formData.name.trim())) return alert("השם חייב להכיל רק אותיות בעברית או באנגלית");
+     if (formData.id.trim().length !== 9 || isNaN(formData.id.trim())) return alert("מספר זהות חייב להכיל 9 ספרות");
+      if (formData.password.length < 6) return alert("הסיסמה חייבת להכיל לפחות 6 תווים");
+
     AddTeacher(formData);
   };
 
